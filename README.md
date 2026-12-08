@@ -73,11 +73,11 @@ f.setAddress("http://localhost:8080/services/hello");
 f.create();
 ```
 
-Lancer `Server.main()`, puis ouvrir **http://localhost:8080/services/hello?wsdl**.
+Lancer `Server.main()`, puis ouvrir **http://localhost:8080/services/hello?wsdl** (capture : WSDL importé dans SoapUI, onglet *WSDL Content*).
 
 ![Serveur CXF démarré](screenshots/00-server.jpg)
 
-![WSDL](screenshots/01-wsdl.png)
+![WSDL](screenshots/01-wsdl.jpg)
 
 ### Étape 5 : lecture du WSDL
 
@@ -107,7 +107,7 @@ Requête **SayHello** :
 
 La réponse attendue contient `<greeting>Bonjour, Abderrahman</greeting>`.
 
-![SayHello](screenshots/02-sayhello.png)
+![SayHello](screenshots/02-sayhello.jpg)
 
 Requête **FindPerson** :
 
@@ -123,7 +123,7 @@ Requête **FindPerson** :
 
 La réponse attendue est `<person><age>36</age><id>P-777</id><name>Ada Lovelace</name></person>`.
 
-![FindPerson](screenshots/03-findperson.png)
+![FindPerson](screenshots/03-findperson.jpg)
 
 ### Étape 7 : client Java JAX-WS
 
@@ -136,7 +136,7 @@ Bonjour, ClientJava
 Ada Lovelace
 ```
 
-![ClientDemo](screenshots/04-client.png)
+![ClientDemo](screenshots/04-client.jpg)
 
 ### Étape 8 : WS-Security (UsernameToken)
 
@@ -150,7 +150,7 @@ in.put(ConfigurationConstants.PW_CALLBACK_REF, new UTPasswordCallback(Map.of("st
 f.getInInterceptors().add(new WSS4JInInterceptor(in));
 ```
 
-- **Sans en-tête de sécurité**, la réponse est un `soap:Fault`, avec le message « An error was discovered processing the &lt;wsse:Security&gt; header ».
+- **Sans en-tête de sécurité**, la réponse est un `soap:Fault` (`wsse:SecurityError`, « A security error was encountered when verifying the message »).
 - **Avec un UsernameToken valide**, la réponse est normale.
 
 En-tête à ajouter dans SoapUI (ou bien : *Auth > Basic* + *WSS-PasswordType = PasswordText*) :
@@ -167,8 +167,8 @@ En-tête à ajouter dans SoapUI (ou bien : *Auth > Basic* + *WSS-PasswordType = 
 </soapenv:Header>
 ```
 
-![Sans token](screenshots/05-secure-fault.png)
-![Avec token](screenshots/06-secure-ok.png)
+![Sans token](screenshots/05-secure-fault.jpg)
+![Avec token](screenshots/06-secure-ok.jpg)
 
 `SecureClientDemo` fait la même chose en Java avec `JaxWsProxyFactoryBean` et un `WSS4JOutInterceptor`.
 
@@ -185,7 +185,7 @@ En-tête à ajouter dans SoapUI (ou bien : *Auth > Basic* + *WSS-PasswordType = 
 
 Commande : `mvn test`, ou le bouton ▶ à côté de la classe dans IntelliJ.
 
-![Tests](screenshots/07-tests.png)
+![Tests](screenshots/07-tests.jpg)
 
 ## 5. Résumé pour le QCM
 
